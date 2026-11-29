@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Carroll University Pickleball Club</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/login.js" defer></script>
+    <script src="js/auth-session.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Pickleball Club Logo">
+        </a>
+
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="index.html">The Club</a>
+            <a href="newEvent.html">Match Request</a>
+            <a href="events.html">Events</a>
+            <a href="tour.html">Tournament</a>
+            <a href="login.html" class="join-button">Login</a>
+        </nav>
+    </header>
+
+    <main class="login-main">
+        <section class="login-card" aria-labelledby="login-heading">
+            <h1 id="login-heading">Club Login</h1>
+            <p>Sign in to manage your pickleball match requests.</p>
+
+            <form class="login-form" id="login-form">
+                <div class="form-field">
+                    <label for="email">Email Address</label>
+                    <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" minlength="6" required>
+                </div>
+
+                <button class="login-submit" type="submit">Login</button>
+                <p id="login-feedback" role="status" aria-live="polite"></p>
+            </form>
+
+            <p class="login-help">
+                <a href="#">Forgot password?</a> <!-- Does not exist -->
+                <span aria-hidden="true">•</span>
+                <a href="signup.html">Create an account</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>Carroll University Pickleball Club</footer>
+</body>
+
+</html>
