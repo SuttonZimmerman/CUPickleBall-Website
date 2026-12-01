@@ -15,7 +15,13 @@ const SUPABASE_ANON_KEY = "sb_publishable_3_z-UQLt9SY7cRlUpZyd-w_FDqAdH8S";
 const signupForm = document.getElementById("signup-form");
 const signupFeedback = document.getElementById("signup-feedback");
 const dobInput = document.getElementById("dob");
+const loggedInUser = localStorage.getItem("supabase_user");
+const accessToken = localStorage.getItem("supabase_access_token");
+const newEventNav = document.getElementById("newEventNav");
 
+if (newEventNav && (!loggedInUser || !accessToken)) {
+    newEventNav.style.display = "none";
+}
 
 // Prevent selecting a future birth date.
 dobInput.max = new Date().toISOString().split("T")[0];
@@ -202,3 +208,4 @@ signupForm.addEventListener("submit", async function (event) {
     }
 
 });
+

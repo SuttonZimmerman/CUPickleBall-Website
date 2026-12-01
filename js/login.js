@@ -5,6 +5,14 @@ const SUPABASE_ANON_KEY = "sb_publishable_3_z-UQLt9SY7cRlUpZyd-w_FDqAdH8S";
 
 const loginForm = document.getElementById("login-form");
 const loginFeedback = document.getElementById("login-feedback");
+const loggedInUser = localStorage.getItem("supabase_user");
+const accessToken = localStorage.getItem("supabase_access_token");
+const newEventNav = document.getElementById("newEventNav");
+
+if (newEventNav && (!loggedInUser || !accessToken)) {
+    newEventNav.style.display = "none";
+}
+
 
 loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
