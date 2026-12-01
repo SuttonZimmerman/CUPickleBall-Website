@@ -119,12 +119,130 @@ body {
     display: block;
 }
 
+/* Login page */
+.login-main {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 20px;
+    box-sizing: border-box;
+    background-color: #0C2950;
+    background-image: linear-gradient(180deg, rgba(15, 39, 64, .72), rgba(15, 39, 64, .72)), url('../images/pickleball-court.jpg');
+    background-position: center;
+    background-size: cover;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    box-sizing: border-box;
+    padding: 32px;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0C2950;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    text-align: center;
+}
+
+.login-card h1 {
+    margin-top: 0;
+}
+
+.login-form {
+    display: grid;
+    gap: 18px;
+    margin-top: 24px;
+    text-align: left;
+}
+
+.login-form .form-field {
+    display: grid;
+    gap: 8px;
+}
+
+.login-form label {
+    font-weight: 700;
+}
+
+.login-form input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    padding: 13px;
+    font: inherit;
+}
+
+.login-form input:focus {
+    outline: 3px solid rgba(233, 111, 40, 0.25);
+    border-color: #e96f28;
+}
+
+.login-form select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    padding: 13px;
+    font: inherit;
+    background: #ffffff;
+}
+
+.login-form select:focus {
+    outline: 3px solid rgba(233, 111, 40, 0.25);
+    border-color: #e96f28;
+}
+
+.login-submit {
+    border: 0;
+    border-radius: 6px;
+    padding: 14px 20px;
+    background: #e96f28;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-submit:hover {
+    background: #cf5d1d;
+}
+
+#login-feedback {
+    min-height: 20px;
+    margin: 0;
+    text-align: center;
+}
+
+.login-help {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 0;
+}
+
+.login-help a {
+    color: #0C2950;
+}
+
 footer {
     background: #e96f28;
     color: #ffffff;
     text-align: center;
     padding: 16px;
     margin-top: 20px;
+}
+
+/* Expanded signup form */
+.signup-card {
+    max-width: 650px;
+}
+
+.signup-card .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
 }
 
 @media (min-width: 600px) {
@@ -165,5 +283,9 @@ footer {
 
     .navigation .join-button {
         display: inline-block;
+    }
+
+    .signup-card .form-grid {
+        grid-template-columns: 1fr;
     }
 }
