@@ -1,130 +1,204 @@
-// Supabase configuration
+
+// ==========================================
+// SUPABASE CONFIGURATION
+// ==========================================
+
 // Use the publishable/anon key, never a secret or service-role key.
 const SUPABASE_URL = "https://zrwqmsyhmsibghespsjd.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_3_z-UQLt9SY7cRlUpZyd-w_FDqAdH8S";
+
+
+// ==========================================
+// SIGNUP FORM ELEMENTS
+// ==========================================
 
 const signupForm = document.getElementById("signup-form");
 const signupFeedback = document.getElementById("signup-feedback");
 const dobInput = document.getElementById("dob");
 
+
 // Prevent selecting a future birth date.
 dobInput.max = new Date().toISOString().split("T")[0];
 
-async function sha256(message) {
-    const encoder = new TextEncoder();
-    const data = encoder.encode(message);
-    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-    return hashArray.map(byte => byte.toString(16).padStart(2, "0")).join("");
-}
+
+// ==========================================
+// SIGNUP FORM SUBMISSION
+// ==========================================
 
 signupForm.addEventListener("submit", async function (event) {
+
     event.preventDefault();
 
+    // Retrieve password information.
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirm-password").value;
 
+
+    // ==========================================
+    // VALIDATE PASSWORDS
+    // ==========================================
+
     if (password !== confirmPassword) {
+
         signupFeedback.textContent = "Passwords do not match.";
         signupFeedback.style.color = "#b00020";
+
         return;
     }
 
+
+    // ==========================================
+    // COLLECT ACCOUNT INFORMATION
+    // ==========================================
+
     const accountData = {
+
         firstName: document.getElementById("first-name").value.trim(),
         lastName: document.getElementById("last-name").value.trim(),
         email: document.getElementById("email").value.trim(),
         phone: document.getElementById("phone").value.trim(),
-        dob: dobInput.value,
+        dob: dobInput.value
+
     };
 
+
+    // Disable submit button while processing.
     const submitButton = signupForm.querySelector("button[type='submit']");
+
     submitButton.disabled = true;
+
     signupFeedback.textContent = "Creating account...";
     signupFeedback.style.color = "#0C2950";
 
-    // Retrieve the logged-in user's numeric UserID from the Users table
-    const userResponse = await fetch(
-        SUPABASE_URL + "/rest/v1/Users?select=UserID&Email=eq." +
-        encodeURIComponent(user.email),
-        {
-            headers: {
-                "apikey": SUPABASE_ANON_KEY,
-                "Authorization": "Bearer " + accessToken
-            }
-        }
-    );
+
+    // ==========================================
+    // CREATE SUPABASE ACCOUNT
+    // ==========================================
 
     try {
-        if (SUPABASE_URL.includes("YOUR_SUPABASE") || SUPABASE_ANON_KEY.includes("YOUR_SUPABASE")) {
-            signupFeedback.textContent = "Account form is ready. Add your Supabase URL and anon key to enable signup.";
-            signupFeedback.style.color = "#b00020";
-            return;
-        }
 
-        //supabase auth api call to create a new user
-        const authResponse = await fetch(SUPABASE_URL + "/auth/v1/signup", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "apikey": SUPABASE_ANON_KEY
-            },
-            body: JSON.stringify({
-                email: accountData.email,
-                password: password,
-                data: {
-                    first_name: accountData.firstName,
-                    last_name: accountData.lastName,
-                    phone: accountData.phone,
-                    dob: accountData.dob,
-                    role: 0
-                }
-            })
-        });
+        // STEP 1: Send signup request to Supabase Authentication.
 
+        signupFeedback.textContent = "Creating authentication account...";
+
+        const authResponse = await fetch(
+            SUPABASE_URL + "/auth/v1/signup",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "apikey": SUPABASE_ANON_KEY
+                },
+
+                body: JSON.stringify({
+
+                    email: accountData.email,
+
+                    password: password,
+
+                    data: {
+
+                        first_name: accountData.firstName,
+                        last_name: accountData.lastName,
+                        phone: accountData.phone,
+                        dob: accountData.dob,
+                        role: 0
+
+                    }
+
+                })
+            }
+        );
+
+
+        // Retrieve authentication response.
         const authResult = await authResponse.json();
 
+
+        // Check for authentication errors.
         if (!authResponse.ok) {
-            throw new Error(authResult.msg || authResult.error_description || "Account creation failed.");
+
+            throw new Error(
+                authResult.msg ||
+                authResult.error_description ||
+                authResult.message ||
+                "Account creation failed."
+            );
+
         }
 
-        const passwordHash = await sha256(password);
 
-        //insert user data into the "Users" table
-        const usersResponse = await fetch(SUPABASE_URL + "/rest/v1/Users", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "apikey": SUPABASE_ANON_KEY,
-                "Authorization": "Bearer " + (authResult.access_token || SUPABASE_ANON_KEY),
-                "Prefer": "return=minimal"
-            },
-            body: JSON.stringify({
-                FirstName: accountData.firstName,
-                LastName: accountData.lastName,
-                Email: accountData.email,
-                PhoneNum: accountData.phone,
-                DOB: accountData.dob,
-                Role: 0,
-                Password: passwordHash
-            })
-        });
+        // ==========================================
+        // DATABASE TRIGGER
+        // ==========================================
 
-        if (!usersResponse.ok) {
-            const usersError = await usersResponse.text();
-            throw new Error("Users insert failed (HTTP " + usersResponse.status + "): " + usersError);
-        }
+        // Supabase automatically runs the database trigger
+        // when a new authentication account is created.
+        //
+        // The trigger inserts the following information
+        // into the Users table:
+        //
+        // FirstName
+        // LastName
+        // Email
+        // PhoneNum
+        // DOB
+        // Role
+        //
+        // UserID is automatically generated by PostgreSQL.
+        // AuthUserID connects the record to Supabase Auth.
+        //
+        // No additional INSERT request is necessary.
 
-        signupFeedback.textContent = "Account created successfully.";
+
+        console.log("Account created successfully!");
+
+        console.log(
+            "Supabase Authentication User ID:",
+            authResult.user?.id
+        );
+
+
+        // ==========================================
+        // SIGNUP SUCCESS
+        // ==========================================
+
+        signupFeedback.textContent = "Account created successfully!";
         signupFeedback.style.color = "#227a32";
+
+
+        // Clear the signup form.
         signupForm.reset();
 
-        // Redirect to homepage after successful signup
+
+        // ==========================================
+        // REDIRECT TO HOMEPAGE
+        // ==========================================
+
         window.location.href = "index.html";
+
+
     } catch (error) {
+
+
+        // ==========================================
+        // ERROR HANDLING
+        // ==========================================
+
+        console.error("Signup error:", error);
+
         signupFeedback.textContent = "Signup failed: " + error.message;
+
         signupFeedback.style.color = "#b00020";
+
+
     } finally {
+
+
+        // Re-enable submit button.
         submitButton.disabled = false;
+
     }
+
 });
