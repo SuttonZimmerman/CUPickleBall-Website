@@ -25,6 +25,7 @@ loginForm.addEventListener("submit", async function (event) {
     loginFeedback.textContent = "Logging in...";
     loginFeedback.style.color = "#0C2950";
 
+
     try {
         const authResponse = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
             method: "POST",
@@ -52,12 +53,14 @@ loginForm.addEventListener("submit", async function (event) {
         // Keep the Supabase session available for other pages and requests.
         localStorage.setItem("supabase_access_token", authResult.access_token);
         localStorage.setItem("supabase_refresh_token", authResult.refresh_token);
+
         localStorage.setItem("supabase_user", JSON.stringify(authResult.user));
 
         loginFeedback.textContent = "Login successful.";
         loginFeedback.style.color = "#227a32";
 
         window.location.href = "index.html";
+        
     } catch (error) {
         loginFeedback.textContent = "Login failed: " + error.message;
         loginFeedback.style.color = "#b00020";

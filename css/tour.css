@@ -10,7 +10,7 @@ header {
     border-bottom: 5px solid #e96f28;
 }
 
-/* Main navigation bar */
+
 .site-header {
     display: flex;
     justify-content: space-between;
@@ -21,14 +21,13 @@ header {
     box-sizing: border-box;
 }
 
-/* Logo */
 .logo img {
     display: block;
     width: 100px;
     height: auto;
 }
 
-/* Navigation links */
+
 .navigation {
     background-color: #e96f28 ;
     display: flex;
@@ -45,12 +44,12 @@ header {
     white-space: nowrap;
 }
 
-/* Hover effect for regular links */
+
 .navigation a:not(.join-button):hover {
     color: #0C2950;
 }
 
-/* Join Friends button */
+
 .navigation .join-button {
     background-color: #0C2950 ;
     color: #ffffff;

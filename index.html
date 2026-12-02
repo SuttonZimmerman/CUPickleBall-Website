@@ -34,16 +34,34 @@
         </div>
     </main>
 
-    <main class="container" id="calender">
-        <section class="card featured" id="calender">
+    <main class="container" id="calendar">
+        <section class="card featured">
             <h2>Upcoming Events</h2>
             <ul>
                 <li>Weekly Pickleball Practice - Every Teusday at 5:00 PM</li>
                 <li>Monthly Club Tournament - First Friday of the Month</li>
                 <li>Special Guest Coaching Session - Check our events page for details</li>
             </ul>
+            <ul id="calendar-event-list" class="calendar-event-list" aria-live="polite"></ul>
         </section>
-        <img src="images/event-image.jpg" alt="Temporary Event Image">
+
+        <section class="club-calendar" aria-label="Club calendar">
+            <div class="calendar-header">
+                <button type="button" id="prev-month" aria-label="Previous month">‹</button>
+                <div id="month-year"></div>
+                <button type="button" id="next-month" aria-label="Next month">›</button>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+            <div class="calendar-dates"></div>
+        </section>
     </main>
 
     <main class="exec-board" id="exec">

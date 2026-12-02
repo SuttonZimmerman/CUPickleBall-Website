@@ -25,7 +25,7 @@ function updateNavigationForSession() {
     async function logOut(event) {
         event.preventDefault();
 
-        if (!window.confirm("Do you want to log out?")) {
+        if (!window.confirm("log out?")) {
             return;
         }
 
@@ -38,7 +38,7 @@ function updateNavigationForSession() {
                 }
             });
         } catch (error) {
-            // Clear the local session even if the server cannot be reached.
+            console.error("logging out error:", error);
         }
 
         localStorage.removeItem("supabase_access_token");
