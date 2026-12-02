@@ -1,7 +1,7 @@
 
 //Hours spent on this: 
 //  Sutton: 4 (building for the most part) + 3 (Getting Supabase to actually work) + 2 (figuring out triggers and more debugging)
-//  Grey: 4 + 1 + 1
+//  Grey: 4 (helping Sutton)
 
 // Use the publishable/anon key, never a secret or service-role key.
 const SUPABASE_URL = "https://zrwqmsyhmsibghespsjd.supabase.co";
